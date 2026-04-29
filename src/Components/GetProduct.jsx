@@ -12,7 +12,7 @@ const GetProduct = () => {
     let [search_word, setSearchWord] = useState("");
     let [filtered_products, setFilteredProducts] = useState([])
 
-    let [laptops, setLaptops] = useState([]);
+    
 
 
     
@@ -38,10 +38,7 @@ const GetProduct = () => {
                 setLoading("")
                 setProducts(response.data);
 
-                let laptops_cat = response.data.filter(
-                    (product) => product.product_category === "laptops",
-                )
-                setLaptops(laptops_cat);
+                
 
 
             }
@@ -93,31 +90,6 @@ const GetProduct = () => {
 
             
 
-            {/* map/loop over the product array to acess one at a time */}
-
-              {filtered_products.map((product) => (
-                <div className="col-md-3 justify-content-center mb-4">
-                    <div className="card shadow card-margin product-card">
-                        <img src={img_url + product.product_image} alt="" className="product_img mt-4" />
-
-                        <div className="card-body">
-                            <h5 className="mt-2">{product.product_name}</h5>
-                            <p className="text-muted">{product.product_description}</p>
-                            <b className="text-warning">{product.product_cost}</b>
-                            <br />
-                            <button
-                                className="btn btn-dark"
-                                onClick={() => {
-                                    navigator("/makepayment", { state: { product } })
-                                }}
-                            >Purchase Now
-                            </button>
-                        </div>
-                    </div>
-                 </div>
-            ))}
-
-            <h2 className="text-center text-white bg-dark my-2 p-4">Laptops</h2>
             
 
             {products.map((product) => (

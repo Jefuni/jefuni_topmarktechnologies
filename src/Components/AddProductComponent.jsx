@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useState } from "react";
-import { Await } from "react-router-dom";
+
 import Navbar from "./Navbar";
 
 const AddProductComponent = () => {
